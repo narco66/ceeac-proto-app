@@ -7,6 +7,10 @@
 
     <title>{{ config('app.name', 'CEEAC-PROTO-APP') }}</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-ceeac.png') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo-ceeac.png') }}">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -71,9 +75,14 @@
     {{-- ── Brand ── --}}
     <div class="sidebar-brand">
         <div class="sidebar-brand-icon">
-            <i class="fas fa-building"></i>
+            <img src="{{ asset('images/logo-ceeac.png') }}"
+                 alt="CEEAC"
+                 style="width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));">
         </div>
-        <span class="sidebar-brand-text">CEEAC&nbsp;Protocole</span>
+        <div class="sidebar-brand-text d-flex flex-column lh-1">
+            <span style="font-weight:700;font-size:.95rem;letter-spacing:.04em;color:#fff;">CEEAC</span>
+            <span style="font-size:.65rem;color:rgba(255,255,255,.55);letter-spacing:.06em;text-transform:uppercase;">Protocole</span>
+        </div>
     </div>
 
     {{-- ── Navigation ── --}}

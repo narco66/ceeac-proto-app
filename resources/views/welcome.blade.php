@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CEEAC-PROTO-APP - Gestion des Actes Administratifs</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-ceeac.png') }}">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -448,9 +451,12 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#hero">
-                <i class="fas fa-building me-2"></i>
-                CEEAC-PROTO-APP
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+                <img src="{{ asset('images/logo-ceeac.png') }}" alt="Logo CEEAC-ECCAS" height="38" style="object-fit:contain;">
+                <span class="d-flex flex-column lh-1">
+                    <span style="font-size:.95rem;font-weight:700;">CEEAC · ECCAS</span>
+                    <span style="font-size:.6rem;font-weight:400;color:#6c757d;text-transform:uppercase;letter-spacing:.05em;">Protocole</span>
+                </span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -497,6 +503,13 @@
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <div class="hero-content" data-aos="fade-right">
+                        <div class="mb-4 d-flex align-items-center gap-3">
+                            <img src="{{ asset('images/logo-ceeac.png') }}" alt="Logo officiel CEEAC-ECCAS" height="70" style="object-fit:contain;filter:drop-shadow(0 4px 16px rgba(0,0,0,.4));">
+                            <div class="text-start">
+                                <div style="font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.9);">CEEAC · ECCAS</div>
+                                <div style="font-size:.68rem;color:rgba(255,255,255,.55);font-style:italic;">La Commission</div>
+                            </div>
+                        </div>
                         <h1>Gestion Moderne des Actes Administratifs</h1>
                         <p>
                             Plateforme numérique dédiée aux fonctionnaires de la CEEAC pour la gestion
@@ -876,10 +889,13 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6">
-                    <h5>
-                        <i class="fas fa-building me-2"></i>
-                        CEEAC-PROTO-APP
-                    </h5>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <img src="{{ asset('images/logo-ceeac.png') }}" alt="Logo CEEAC-ECCAS" height="44" style="object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));">
+                        <div>
+                            <div style="font-size:1rem;font-weight:700;color:#fff;">CEEAC · ECCAS</div>
+                            <div style="font-size:.65rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em;">La Commission</div>
+                        </div>
+                    </div>
                     <p>
                         Plateforme digitale officielle de la Commission de la CEEAC
                         pour la gestion des actes administratifs du Protocole.

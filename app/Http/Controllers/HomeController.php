@@ -8,6 +8,7 @@ use App\Models\Fonctionnaire;
 use App\Models\AyantDroit;
 use App\Models\NotificationApp;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -77,8 +78,11 @@ class HomeController extends Controller
             ? Demande::selectRaw('type_demande, COUNT(*) as count')->groupBy('type_demande')->get()
             : collect();
 
+        $monthExpr = DB::getDriverName() === 'sqlite'
+            ? "CAST(strftime('%m', created_at) AS INTEGER)"
+            : 'MONTH(created_at)';
         $statsParMois = $isAdmin
-            ? Demande::selectRaw('MONTH(created_at) as mois, COUNT(*) as count')
+            ? Demande::selectRaw("$monthExpr as mois, COUNT(*) as count")
                 ->whereYear('created_at', date('Y'))
                 ->groupBy('mois')
                 ->orderBy('mois')

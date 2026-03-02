@@ -56,7 +56,7 @@
             </div>
 
             <p class="text-center text-muted small mt-3">
-                <img src="{{ asset('images/logo.png') }}" alt="CEEAC" height="24" onerror="this.style.display='none'">
+                <img src="{{ asset('images/logo-ceeac.png') }}" alt="CEEAC" height="24" onerror="this.style.display='none'">
                 {{ config('app.name') }}
             </p>
         </div>

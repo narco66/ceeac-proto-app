@@ -6,6 +6,7 @@
     <style>
         body { font-family: 'Times New Roman', serif; margin: 40px; font-size: 12pt; color: #000; }
         .header { text-align: center; line-height: 1.3; margin-bottom: 15px; }
+        .header-logo { width: 70px; height: 70px; object-fit: contain; margin-bottom: 8px; }
         .header .line { font-size: 11pt; }
         .header .sigle { font-weight: bold; letter-spacing: 2px; font-size: 14pt; margin: 4px 0; }
         .header .commission { font-style: italic; font-size: 12pt; margin-bottom: 6px; }
@@ -29,6 +30,7 @@
     @endphp
 
     <div class="header">
+        <img src="{{ public_path('images/logo-ceeac.png') }}" alt="Logo CEEAC-ECCAS" class="header-logo">
         <div class="line">COMMUNAUTÉ ÉCONOMIQUE DES ÉTATS DE L'AFRIQUE CENTRALE · COMUNIDADE ECONOMICA DOS ESTADOS DA AFRICA CENTRAL</div>
         <div class="sigle">CEEAC</div>
         <div class="commission">La Commission</div>

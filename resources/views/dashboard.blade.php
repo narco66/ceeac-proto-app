@@ -132,12 +132,25 @@
         <!-- Graphique par type de demande (superviseurs uniquement) -->
         @if(!empty($statsParType) && !empty($stats))
         <div class="col-md-6">
-            <div class="card">
+            <div class="card h-100">
                 <div class="card-header">
-                    <h5><i class="fas fa-chart-pie me-2"></i>Demandes par type</h5>
+                    <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Demandes par type</h5>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <canvas id="chartParType" style="max-height:280px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique tendance mensuelle -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Tendance mensuelle</h5>
+                    <span class="badge bg-secondary">{{ date('Y') }}</span>
                 </div>
                 <div class="card-body">
-                    <canvas id="chartParType" width="400" height="300"></canvas>
+                    <canvas id="chartParMois" style="max-height:280px;"></canvas>
                 </div>
             </div>
         </div>
@@ -269,8 +282,8 @@
     @if(!empty($statsParType) && !empty($stats))
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        const ctxType = document.getElementById('chartParType').getContext('2d');
-        new Chart(ctxType, {
+        /* ── Graphique 1 : doughnut par type ── */
+        new Chart(document.getElementById('chartParType'), {
             type: 'doughnut',
             data: {
                 labels: [
@@ -284,13 +297,60 @@
                             {{ $stat->count }},
                         @endforeach
                     ],
-                    backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40']
+                    backgroundColor: ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796'],
+                    borderWidth: 2,
+                    borderColor: '#fff',
                 }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom' } }
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 12, boxWidth: 12 } }
+                },
+                cutout: '65%',
+            }
+        });
+
+        /* ── Graphique 2 : barres mensuelles ── */
+        const moisLabels = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'];
+        const moisData   = new Array(12).fill(0);
+        @foreach($statsParMois as $sm)
+            moisData[parseInt('{{ $sm->mois }}') - 1] = {{ $sm->count }};
+        @endforeach
+
+        new Chart(document.getElementById('chartParMois'), {
+            type: 'bar',
+            data: {
+                labels: moisLabels,
+                datasets: [{
+                    label: 'Demandes',
+                    data: moisData,
+                    backgroundColor: moisData.map((v, i) =>
+                        i === new Date().getMonth() ? '#1cc88a' : 'rgba(78,115,223,.7)'
+                    ),
+                    borderColor: moisData.map((v, i) =>
+                        i === new Date().getMonth() ? '#17a673' : '#4e73df'
+                    ),
+                    borderWidth: 1,
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ` ${ctx.parsed.y} demande${ctx.parsed.y !== 1 ? 's' : ''}`
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }
+                }
             }
         });
     </script>
