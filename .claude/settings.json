@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -r \"require ''vendor/autoload.php''; echo ''OK'';\")",
+      "Bash(php artisan about)",
+      "Bash(php artisan test)",
+      "Bash(php artisan tinker --execute=\"echo App\\\\Models\\\\User::where\\(''email'',''admin@ceeac.int''\\)->count\\(\\);\")",
+      "Bash(php artisan tinker --execute=\"echo json_encode\\(App\\\\Models\\\\Fonctionnaire::orderBy\\(''id'',''desc''\\)->limit\\(5\\)->get\\([''id'',''nom'',''prenom'',''statut'',''deleted_at'']\\)->toArray\\(\\), JSON_PRETTY_PRINT\\);\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\HP\\.claude\\projects\\c--laragon-www-ceeac-proto-app"
+    ]
+  }
+}
